@@ -1,13 +1,13 @@
-import os 
+import os
+
 import numpy as np
 import pandas as pd
-import yaml
 
 from src.preprocessing.audio import preprocess_audio
 from src.preprocessing.split import make_split
 from src.preprocessing.text import clean_text
-from src.validation.validate_processed import check
 from src.utils.common import load_config
+from src.validation.validate_processed import check
 
 
 def test_clean_text():
