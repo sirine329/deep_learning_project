@@ -7,24 +7,8 @@ from pathlib import Path
 import yaml
 
 
-def _merge(base, over):
-    for k, v in over.items():
-        if isinstance(v, dict) and isinstance(base.get(k), dict):
-            _merge(base[k], v)
-        else:
-            base[k] = v
-    return base
-
-
-def load_config(path="configs/params.yaml"):
-    path = Path(path)
-    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if "base" in cfg:
-        cfg = _merge(load_config(path.parent / cfg.pop("base")), cfg)
-    return cfg
-
-
-def load_config(file):
+def load_config(file="configs/params.yaml"):
+    """Lit la configuration ; `base` permet de compléter un autre fichier."""
     cfg = yaml.safe_load(Path(file).read_text(encoding="utf-8"))
     if "base" not in cfg:
         return cfg
@@ -42,11 +26,9 @@ def cli():
     p.add_argument("--config", default="configs/params.yaml")
     return load_config(p.parse_args().config)
 
+
 def get_logger(stage):
-    logging.basicConfig(
-        level=logging.INFO,
-        format='{"time":"%(asctime)s","stage":"%(name)s","level":"%(levelname)s","msg":"%(message)s"}',
-    )
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s")
     return logging.getLogger(stage)
 
 
@@ -61,5 +43,5 @@ def write_json(obj, file):
 
 
 def text_key(text):
-    """Clé de comparaison : ignore la casse, la ponctuation et les espaces multiples."""
+    """Ignore la casse, la ponctuation et les espaces pour comparer deux phrases."""
     return " ".join(re.sub(r"[^\w\s]", " ", str(text).lower()).split())
