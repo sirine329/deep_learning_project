@@ -40,3 +40,7 @@ stages:
     deps: [src/validation/validate_processed.py, src/utils/common.py, data/processed]
     params: [{configs/params.yaml: [audio, quality]}]
     metrics: [{reports/validation.json: {cache: false}}]
+  report:
+    cmd: python -m src.report
+    deps: [src/report.py, data/processed]
+    outs: [{reports/stats.md: {cache: false}}]

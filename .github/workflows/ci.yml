@@ -12,7 +12,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: ruff check src tests
       - run: |
-          for s in ingestion validation.validate_raw preprocessing.audio preprocessing.text alignment.align preprocessing.split preprocessing.export validation.validate_processed; do
+          for s in ingestion validation.validate_raw preprocessing.audio preprocessing.text alignment.align preprocessing.split preprocessing.export validation.validate_processed report; do
             python -m src.$s --config $PIPELINE_CONFIG || exit 1
           done
       - run: python -m pytest -q

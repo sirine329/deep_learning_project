@@ -9,8 +9,8 @@ stages:
       size: 2269
     - path: src/utils/common.py
       hash: md5
-      md5: 23a3286bbed05a013ba6c89ba578b723
-      size: 1347
+      md5: f3e7d9c4931dd4cb79415ef0b5d38925
+      size: 1708
     params:
       configs/params.yaml:
         paths:
@@ -164,8 +164,8 @@ stages:
       size: 1174
     - path: src/utils/common.py
       hash: md5
-      md5: 23a3286bbed05a013ba6c89ba578b723
-      size: 1347
+      md5: f3e7d9c4931dd4cb79415ef0b5d38925
+      size: 1708
     params:
       configs/params.yaml:
         seed: 42
@@ -229,8 +229,8 @@ stages:
       nfiles: 542
     - path: src/utils/common.py
       hash: md5
-      md5: 23a3286bbed05a013ba6c89ba578b723
-      size: 1347
+      md5: f3e7d9c4931dd4cb79415ef0b5d38925
+      size: 1708
     - path: src/validation/validate_processed.py
       hash: md5
       md5: 3f8f2758b31415506377167ad946eb1f
@@ -257,3 +257,20 @@ stages:
       hash: md5
       md5: 0a012ab375da5eb6fd40130906ebb85f
       size: 34
+  report:
+    cmd: python -m src.report
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: c1f01605cd939acc6a5e9d7b3feb41ea.dir
+      size: 95796616
+      nfiles: 542
+    - path: src/report.py
+      hash: md5
+      md5: 03e6d2653f475fc9409fe99f0cef9409
+      size: 919
+    outs:
+    - path: reports/stats.md
+      hash: md5
+      md5: f5d8d2ed0662fd8952a7037791b508b5
+      size: 1047
