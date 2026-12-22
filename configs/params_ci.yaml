@@ -1,0 +1,12 @@
+# Échantillon synthétique pour la CI : ne remplace que les clés listées.
+base: params.yaml
+source:
+  type: synthetic
+  n_per_class: 30
+paths:
+  raw: data_ci/raw
+  interim: data_ci/interim
+  processed: data_ci/processed
+  reports: data_ci/reports
+quality:
+  min_rows: 100

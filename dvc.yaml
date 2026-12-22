@@ -1,0 +1,42 @@
+stages:
+  ingest:
+    cmd: python -m src.ingestion
+    deps: [src/ingestion.py, src/utils/common.py]
+    params: [{configs/params.yaml: [seed, source, paths]}]
+    outs: [data/raw]
+  validate_raw:
+    cmd: python -m src.validation.validate_raw
+    deps: [src/validation/validate_raw.py, data/raw]
+    params: [{configs/params.yaml: [quality]}]
+    metrics: [{reports/validation_raw.json: {cache: false}}]
+  audio:
+    cmd: python -m src.preprocessing.audio
+    deps: [src/preprocessing/audio.py, data/raw, reports/validation_raw.json]
+    params: [{configs/params.yaml: [audio]}]
+    outs: [data/interim/audio, data/interim/audio.csv]
+  text:
+    cmd: python -m src.preprocessing.text
+    deps: [src/preprocessing/text.py, data/raw, reports/validation_raw.json]
+    params: [{configs/params.yaml: [text]}]
+    outs: [data/interim/text.csv]
+  align:
+    cmd: python -m src.alignment.align
+    deps: [src/alignment/align.py, data/raw, data/interim/audio.csv, data/interim/text.csv]
+    params: [{configs/params.yaml: [audio.min_sec, quality.max_reject_rate]}]
+    outs: [data/interim/aligned.csv]
+    metrics: [{reports/alignment.json: {cache: false}}]
+  split:
+    cmd: python -m src.preprocessing.split
+    deps: [src/preprocessing/split.py, src/utils/common.py, data/interim/aligned.csv]
+    params: [{configs/params.yaml: [seed, split]}]
+    outs: [data/interim/splits.csv]
+  export:
+    cmd: python -m src.preprocessing.export
+    deps: [src/preprocessing/export.py, data/interim/aligned.csv, data/interim/splits.csv, data/interim/audio, data/raw]
+    params: [{configs/params.yaml: [audio, quality.n_classes]}]
+    outs: [data/processed]
+  validate_processed:
+    cmd: python -m src.validation.validate_processed
+    deps: [src/validation/validate_processed.py, src/utils/common.py, data/processed]
+    params: [{configs/params.yaml: [audio, quality]}]
+    metrics: [{reports/validation.json: {cache: false}}]

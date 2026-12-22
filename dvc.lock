@@ -1,0 +1,259 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingestion
+    deps:
+    - path: src/ingestion.py
+      hash: md5
+      md5: 4c7c4d2fb586e8f095e0b224d9230393
+      size: 2269
+    - path: src/utils/common.py
+      hash: md5
+      md5: 23a3286bbed05a013ba6c89ba578b723
+      size: 1347
+    params:
+      configs/params.yaml:
+        paths:
+          raw: data/raw
+          interim: data/interim
+          processed: data/processed
+          reports: reports
+        seed: 42
+        source:
+          type: huggingface
+          name: PolyAI/minds14
+          lang: fr-FR
+          revision: main
+          n_per_class: 0
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+  validate_raw:
+    cmd: python -m src.validation.validate_raw
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+    - path: src/validation/validate_raw.py
+      hash: md5
+      md5: 19f0b1faa24bfeca32b2d7e7c31234a9
+      size: 1822
+    params:
+      configs/params.yaml:
+        quality:
+          min_rows: 500
+          n_classes: 14
+          max_missing_rate: 0.0
+          max_reject_rate: 0.05
+          max_duplicate_rate: 0.1
+          max_outlier_rate: 0.1
+          outlier_sec: 30.0
+    outs:
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: 0a012ab375da5eb6fd40130906ebb85f
+      size: 34
+  audio:
+    cmd: python -m src.preprocessing.audio
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: 0a012ab375da5eb6fd40130906ebb85f
+      size: 34
+    - path: src/preprocessing/audio.py
+      hash: md5
+      md5: 253518204d25657f271d8fa1377fbe59
+      size: 1480
+    params:
+      configs/params.yaml:
+        audio:
+          target_sr: 16000
+          top_db: 30
+          peak: 0.95
+          min_sec: 0.3
+          max_sec_cap: 10.0
+          percentile: 95
+    outs:
+    - path: data/interim/audio
+      hash: md5
+      md5: 3b14084384c9c0389dd60fddf8207c84.dir
+      size: 115289748
+      nfiles: 539
+    - path: data/interim/audio.csv
+      hash: md5
+      md5: 095aec10651ab800a6951b90b6c7c0ce
+      size: 9777
+  text:
+    cmd: python -m src.preprocessing.text
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: 0a012ab375da5eb6fd40130906ebb85f
+      size: 34
+    - path: src/preprocessing/text.py
+      hash: md5
+      md5: 41d21bae096cb81aae89e07d70a1670e
+      size: 948
+    params:
+      configs/params.yaml:
+        text:
+          lowercase: true
+    outs:
+    - path: data/interim/text.csv
+      hash: md5
+      md5: 214f56312e4596107d044a81eb841114
+      size: 57988
+  align:
+    cmd: python -m src.alignment.align
+    deps:
+    - path: data/interim/audio.csv
+      hash: md5
+      md5: 095aec10651ab800a6951b90b6c7c0ce
+      size: 9777
+    - path: data/interim/text.csv
+      hash: md5
+      md5: 214f56312e4596107d044a81eb841114
+      size: 57988
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+    - path: src/alignment/align.py
+      hash: md5
+      md5: 5c4f2919034dda3635a0bb94cce47b25
+      size: 1326
+    params:
+      configs/params.yaml:
+        audio.min_sec: 0.3
+        quality.max_reject_rate: 0.05
+    outs:
+    - path: data/interim/aligned.csv
+      hash: md5
+      md5: d05cee358c635c832fdab9f541a7925a
+      size: 149386
+    - path: reports/alignment.json
+      hash: md5
+      md5: c048a4fc7aa57c72f2cdbd4d803e8f3f
+      size: 62
+  split:
+    cmd: python -m src.preprocessing.split
+    deps:
+    - path: data/interim/aligned.csv
+      hash: md5
+      md5: d05cee358c635c832fdab9f541a7925a
+      size: 149386
+    - path: src/preprocessing/split.py
+      hash: md5
+      md5: 8b725d90ddce365502942b6805c67ea7
+      size: 1174
+    - path: src/utils/common.py
+      hash: md5
+      md5: 23a3286bbed05a013ba6c89ba578b723
+      size: 1347
+    params:
+      configs/params.yaml:
+        seed: 42
+        split:
+          train: 0.7
+          val: 0.15
+          test: 0.15
+    outs:
+    - path: data/interim/splits.csv
+      hash: md5
+      md5: 74acfdbff1f72db87318ac5a2e06d88e
+      size: 9468
+  export:
+    cmd: python -m src.preprocessing.export
+    deps:
+    - path: data/interim/aligned.csv
+      hash: md5
+      md5: d05cee358c635c832fdab9f541a7925a
+      size: 149386
+    - path: data/interim/audio
+      hash: md5
+      md5: 3b14084384c9c0389dd60fddf8207c84.dir
+      size: 115289748
+      nfiles: 539
+    - path: data/interim/splits.csv
+      hash: md5
+      md5: 74acfdbff1f72db87318ac5a2e06d88e
+      size: 9468
+    - path: data/raw
+      hash: md5
+      md5: 604016cefa551ce23efc6d5c6de99153.dir
+      size: 72198659
+      nfiles: 541
+    - path: src/preprocessing/export.py
+      hash: md5
+      md5: 2ab159f15f0f7226648cd1a6ca780baf
+      size: 2137
+    params:
+      configs/params.yaml:
+        audio:
+          target_sr: 16000
+          top_db: 30
+          peak: 0.95
+          min_sec: 0.3
+          max_sec_cap: 10.0
+          percentile: 95
+        quality.n_classes: 14
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: c1f01605cd939acc6a5e9d7b3feb41ea.dir
+      size: 95796616
+      nfiles: 542
+  validate_processed:
+    cmd: python -m src.validation.validate_processed
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: c1f01605cd939acc6a5e9d7b3feb41ea.dir
+      size: 95796616
+      nfiles: 542
+    - path: src/utils/common.py
+      hash: md5
+      md5: 23a3286bbed05a013ba6c89ba578b723
+      size: 1347
+    - path: src/validation/validate_processed.py
+      hash: md5
+      md5: 3f8f2758b31415506377167ad946eb1f
+      size: 1514
+    params:
+      configs/params.yaml:
+        audio:
+          target_sr: 16000
+          top_db: 30
+          peak: 0.95
+          min_sec: 0.3
+          max_sec_cap: 10.0
+          percentile: 95
+        quality:
+          min_rows: 500
+          n_classes: 14
+          max_missing_rate: 0.0
+          max_reject_rate: 0.05
+          max_duplicate_rate: 0.1
+          max_outlier_rate: 0.1
+          outlier_sec: 30.0
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: 0a012ab375da5eb6fd40130906ebb85f
+      size: 34

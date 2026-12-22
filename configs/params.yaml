@@ -1,0 +1,33 @@
+seed: 42
+source:
+  type: huggingface          # huggingface | synthetic
+  name: PolyAI/minds14
+  lang: fr-FR
+  revision: main             # à remplacer par le hash du commit HF pour figer la version
+  n_per_class: 0             # utilisé seulement si type = synthetic
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  reports: reports
+audio:
+  target_sr: 16000
+  top_db: 30
+  peak: 0.95
+  min_sec: 0.3
+  max_sec_cap: 10.0
+  percentile: 95
+text:
+  lowercase: true
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+quality:
+  min_rows: 500
+  n_classes: 14
+  max_missing_rate: 0.0
+  max_reject_rate: 0.05
+  max_duplicate_rate: 0.10
+  max_outlier_rate: 0.10
+  outlier_sec: 30.0
