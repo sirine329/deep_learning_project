@@ -9,3 +9,9 @@ scikit-learn==1.9.1
 soundfile==0.14.0
 pytest==9.2.0
 ruff==0.17.8
+torch==2.16.0
+transformers==5.27.1
+mlflow==3.19.0
+sentencepiece==0.2.3
+protobuf
+matplotlib

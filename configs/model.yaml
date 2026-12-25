@@ -1,0 +1,19 @@
+model:
+  modalities: [audio, text]
+  encoders:
+    audio: facebook/wav2vec2-large-xlsr-53-french
+    text: camembert-base
+  dims: {audio: 1024, text: 768}
+  freeze_encoders: true
+  fusion: {name: gmu, dim: 64, dropout: 0.3}   # gmu | concat | late | audio_only | text_only
+  modality_dropout: 0.15
+  aux_weight: 0.3
+train:
+  seeds: [42, 43, 44, 45, 46]
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.01
+  epochs: 100
+  patience: 10
+augment:
+  variants: 2    # copies modifiées de chaque appel du train

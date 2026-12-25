@@ -1,0 +1,105 @@
+{
+ "audio_only": {
+  "test_f1": {
+   "moyenne": 0.425410766195817,
+   "ecart_type": 0.042185206693906296
+  },
+  "test_acc": {
+   "moyenne": 0.42439024390243896,
+   "ecart_type": 0.04182055658410304
+  },
+  "temps_epoque_s": {
+   "moyenne": 0.10477950960931959,
+   "ecart_type": 0.008144254318191945
+  },
+  "n_params": 66510
+ },
+ "text_only": {
+  "test_f1": {
+   "moyenne": 0.9674814074814074,
+   "ecart_type": 0.005831154368998354
+  },
+  "test_acc": {
+   "moyenne": 0.9682926829268294,
+   "ecart_type": 0.00597436522630044
+  },
+  "temps_epoque_s": {
+   "moyenne": 0.21864032544074347,
+   "ecart_type": 0.05313998403830573
+  },
+  "n_params": 50126
+ },
+ "concat": {
+  "test_f1": {
+   "moyenne": 0.959526862026862,
+   "ecart_type": 0.011852025039914227
+  },
+  "test_acc": {
+   "moyenne": 0.9609756097560975,
+   "ecart_type": 0.01194873045260088
+  },
+  "test_f1_sans_audio": {
+   "moyenne": 0.958523619237905,
+   "ecart_type": 0.02093654839091187
+  },
+  "test_f1_sans_text": {
+   "moyenne": 0.05103180941569109,
+   "ecart_type": 0.014443774460260048
+  },
+  "temps_epoque_s": {
+   "moyenne": 0.3598760088183977,
+   "ecart_type": 0.1454645908841747
+  },
+  "n_params": 118414
+ },
+ "late": {
+  "test_f1": {
+   "moyenne": 0.9519719169719171,
+   "ecart_type": 0.009700083642064677
+  },
+  "test_acc": {
+   "moyenne": 0.9536585365853657,
+   "ecart_type": 0.009125993626277914
+  },
+  "test_f1_sans_audio": {
+   "moyenne": 0.9565673215673215,
+   "ecart_type": 0.010400385154637991
+  },
+  "test_f1_sans_text": {
+   "moyenne": 0.1494324956089662,
+   "ecart_type": 0.07179730164704674
+  },
+  "temps_epoque_s": {
+   "moyenne": 0.25101108813619744,
+   "ecart_type": 0.012687204183394285
+  },
+  "n_params": 116636
+ },
+ "gmu": {
+  "test_f1": {
+   "moyenne": 0.962993117993118,
+   "ecart_type": 0.011430280342432016
+  },
+  "test_acc": {
+   "moyenne": 0.9658536585365853,
+   "ecart_type": 0.009125993626277914
+  },
+  "test_f1_sans_audio": {
+   "moyenne": 0.962993117993118,
+   "ecart_type": 0.011430280342432016
+  },
+  "test_f1_sans_text": {
+   "moyenne": 0.04359769541685956,
+   "ecart_type": 0.0387624989461645
+  },
+  "porte_moyenne_audio": {
+   "moyenne": 0.004534326563589275,
+   "ecart_type": 0.0020842204494406704
+  },
+  "temps_epoque_s": {
+   "moyenne": 0.34564931579704944,
+   "ecart_type": 0.04172038939477577
+  },
+  "n_params": 234090
+ }
+}
