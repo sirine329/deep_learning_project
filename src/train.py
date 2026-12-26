@@ -20,7 +20,7 @@ from src.models.multimodal import MultimodalModel
 from src.utils.common import get_logger
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 TAGS = {"audio_only": "unimodal-audio", "text_only": "unimodal-texte", "concat": "fusion-simple",
         "late": "fusion-simple-tardive", "gmu": "fusion-retenue"}
@@ -81,7 +81,8 @@ def train_one(cfg, seed, features_dir, log):
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=4)
 
     n_params = sum(p.numel() for p in model.parameters())
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    git = subprocess.run(["git", "rev-parse", "HEAD"], check=False, capture_output=True, text=True)
+    commit = git.stdout.strip()
     data_version = hashlib.md5(Path("dvc.lock").read_bytes()).hexdigest()
     checkpoint = Path("models") / f"{name}_seed{seed}.pt"
     curves = Path("reports/plots") / f"courbes_{name}_seed{seed}.png"

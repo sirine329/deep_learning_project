@@ -332,8 +332,8 @@ stages:
       nfiles: 11
     - path: src/train.py
       hash: md5
-      md5: 4336fec44446084b78932e4aa2c08440
-      size: 6588
+      md5: c839957fff887644032ee0232562d03a
+      size: 6602
     params:
       configs/model.yaml:
         model:
@@ -386,8 +386,8 @@ stages:
       nfiles: 25
     - path: src/evaluate.py
       hash: md5
-      md5: f03a9003eaba0849ce6686f1e59f836c
-      size: 4509
+      md5: 195fe33042bcb462594fdb986b395b2c
+      size: 4495
     - path: src/models
       hash: md5
       md5: fe64b9548e864bfdfd44bbf2695b500a.dir
@@ -396,8 +396,8 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 03a36828b2468f54f9b9979310cd0213
-      size: 2429
+      md5: 5f8de10313d392692c20940c9142d4bc
+      size: 2431
     - path: reports/plots
       hash: md5
       md5: 7f6ed85cbd4785dd965ec9d49765444a.dir

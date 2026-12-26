@@ -13,7 +13,7 @@ from src.data.dataset import make_loader
 from src.models.multimodal import MultimodalModel
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 MODELS = ["audio_only", "text_only", "concat", "late", "gmu"]
 
