@@ -44,7 +44,7 @@ stages:
     cmd: python -m src.report
     deps: [src/report.py, data/processed]
     outs: [{reports/stats.md: {cache: false}}]
-    features:
+  features:
     cmd: python -m src.features
     deps: [src/features.py, src/data/augment.py, data/processed]
     params: [{configs/model.yaml: [model.encoders, augment]}]
@@ -56,11 +56,11 @@ stages:
       - python -m src.train --model concat
       - python -m src.train --model late
       - python -m src.train --model gmu
-    deps: [src/train.py, src/models, src/data/dataset.py, data/features]
+    deps: [src/train.py, src/models, src/data/dataset.py, data/features, data/processed]
     params: [{configs/model.yaml: [model, train]}]
     outs: [models]
   evaluate:
     cmd: python -m src.evaluate
-    deps: [src/evaluate.py, models, data/features]
+    deps: [src/evaluate.py, src/models, models, data/features]
     metrics: [{reports/metrics.json: {cache: false}}]
     plots: [{reports/plots: {cache: false, persist: true}}]

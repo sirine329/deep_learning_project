@@ -274,3 +274,132 @@ stages:
       hash: md5
       md5: f5d8d2ed0662fd8952a7037791b508b5
       size: 1047
+  features:
+    cmd: python -m src.features
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: c1f01605cd939acc6a5e9d7b3feb41ea.dir
+      size: 95796616
+      nfiles: 542
+    - path: src/data/augment.py
+      hash: md5
+      md5: b5dad7b8008229c8d04a82231e7a2804
+      size: 815
+    - path: src/features.py
+      hash: md5
+      md5: ceea5338d1f5f30859765000028f5f1c
+      size: 2837
+    params:
+      configs/model.yaml:
+        augment:
+          variants: 2
+        model.encoders:
+          audio: facebook/wav2vec2-large-xlsr-53-french
+          text: camembert-base
+    outs:
+    - path: data/features
+      hash: md5
+      md5: 4687a77b05741cec41d93a6e56aa8a2d.dir
+      size: 9293117
+      nfiles: 3
+  train:
+    cmd:
+    - python -m src.train --model audio_only
+    - python -m src.train --model text_only
+    - python -m src.train --model concat
+    - python -m src.train --model late
+    - python -m src.train --model gmu
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 4687a77b05741cec41d93a6e56aa8a2d.dir
+      size: 9293117
+      nfiles: 3
+    - path: data/processed
+      hash: md5
+      md5: c1f01605cd939acc6a5e9d7b3feb41ea.dir
+      size: 95796616
+      nfiles: 542
+    - path: src/data/dataset.py
+      hash: md5
+      md5: 1694767b2189eb507c9098af0151083e
+      size: 1608
+    - path: src/models
+      hash: md5
+      md5: fe64b9548e864bfdfd44bbf2695b500a.dir
+      size: 6393
+      nfiles: 11
+    - path: src/train.py
+      hash: md5
+      md5: 4336fec44446084b78932e4aa2c08440
+      size: 6588
+    params:
+      configs/model.yaml:
+        model:
+          modalities:
+          - audio
+          - text
+          encoders:
+            audio: facebook/wav2vec2-large-xlsr-53-french
+            text: camembert-base
+          dims:
+            audio: 1024
+            text: 768
+          freeze_encoders: true
+          fusion:
+            name: gmu
+            dim: 64
+            dropout: 0.3
+          modality_dropout: 0.15
+          aux_weight: 0.3
+        train:
+          seeds:
+          - 42
+          - 43
+          - 44
+          - 45
+          - 46
+          batch_size: 16
+          lr: 0.001
+          weight_decay: 0.01
+          epochs: 100
+          patience: 10
+    outs:
+    - path: models
+      hash: md5
+      md5: c8a6d0d0d3705c4aa9acfb96b6bf01fc.dir
+      size: 11818335
+      nfiles: 25
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/features
+      hash: md5
+      md5: 4687a77b05741cec41d93a6e56aa8a2d.dir
+      size: 9293117
+      nfiles: 3
+    - path: models
+      hash: md5
+      md5: c8a6d0d0d3705c4aa9acfb96b6bf01fc.dir
+      size: 11818335
+      nfiles: 25
+    - path: src/evaluate.py
+      hash: md5
+      md5: f03a9003eaba0849ce6686f1e59f836c
+      size: 4509
+    - path: src/models
+      hash: md5
+      md5: fe64b9548e864bfdfd44bbf2695b500a.dir
+      size: 6393
+      nfiles: 11
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 03a36828b2468f54f9b9979310cd0213
+      size: 2429
+    - path: reports/plots
+      hash: md5
+      md5: 7f6ed85cbd4785dd965ec9d49765444a.dir
+      size: 1400136
+      nfiles: 30
