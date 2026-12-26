@@ -15,3 +15,4 @@ mlflow==3.19.0
 sentencepiece==0.2.3
 protobuf
 matplotlib
+psutil
